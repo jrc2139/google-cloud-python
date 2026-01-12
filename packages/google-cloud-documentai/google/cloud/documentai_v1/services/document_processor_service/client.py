@@ -206,6 +206,43 @@ class DocumentProcessorServiceClient(metaclass=DocumentProcessorServiceClientMet
 
     from_service_account_json = from_service_account_file
 
+    @classmethod
+    def from_endpoint(
+        cls,
+        endpoint: str,
+        *,
+        client_info: gapic_v1.client_info.ClientInfo = DEFAULT_CLIENT_INFO,
+    ) -> "DocumentProcessorServiceClient":
+        """Creates a client for a self-hosted Document AI-compatible endpoint.
+
+        Use this to connect to servers that don't require Google Cloud
+        authentication, such as local development servers or self-hosted
+        Document AI implementations. Uses REST transport.
+
+        Args:
+            endpoint: The endpoint URL (e.g., "https://my-docai.example.com").
+            client_info: Client info for the user-agent string.
+
+        Returns:
+            DocumentProcessorServiceClient: A client configured for the endpoint.
+
+        Example:
+            >>> from google.cloud import documentai_v1
+            >>> client = documentai_v1.DocumentProcessorServiceClient.from_endpoint(
+            ...     "https://my-docai.example.com"
+            ... )
+        """
+        from .transports.rest import DocumentProcessorServiceRestTransport
+
+        transport_instance = DocumentProcessorServiceRestTransport(
+            host=endpoint,
+            credentials=None,
+            skip_authentication=True,
+            client_info=client_info,
+        )
+
+        return cls(transport=transport_instance)
+
     @property
     def transport(self) -> DocumentProcessorServiceTransport:
         """Returns the transport used by the client instance.

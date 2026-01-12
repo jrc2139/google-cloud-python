@@ -1510,6 +1510,7 @@ class DocumentProcessorServiceRestTransport(_BaseDocumentProcessorServiceRestTra
         url_scheme: str = "https",
         interceptor: Optional[DocumentProcessorServiceRestInterceptor] = None,
         api_audience: Optional[str] = None,
+        skip_authentication: bool = False,
     ) -> None:
         """Instantiate the transport.
 
@@ -1542,6 +1543,8 @@ class DocumentProcessorServiceRestTransport(_BaseDocumentProcessorServiceRestTra
             url_scheme: the protocol scheme for the API endpoint.  Normally
                 "https", but for testing or local servers,
                 "http" can be specified.
+            skip_authentication (bool): If True, skip all authentication. Use this
+                for self-hosted servers that don't require Google Cloud auth.
         """
         # Run the base constructor
         # TODO(yon-mg): resolve other ctor params i.e. scopes, quota, etc.
@@ -1554,12 +1557,18 @@ class DocumentProcessorServiceRestTransport(_BaseDocumentProcessorServiceRestTra
             always_use_jwt_access=always_use_jwt_access,
             url_scheme=url_scheme,
             api_audience=api_audience,
+            skip_authentication=skip_authentication,
         )
-        self._session = AuthorizedSession(
-            self._credentials, default_host=self.DEFAULT_HOST
-        )
+        if skip_authentication:
+            import requests
+            self._session = requests.Session()
+            self._session.headers.update({"Content-Type": "application/json"})
+        else:
+            self._session = AuthorizedSession(
+                self._credentials, default_host=self.DEFAULT_HOST
+            )
         self._operations_client: Optional[operations_v1.AbstractOperationsClient] = None
-        if client_cert_source_for_mtls:
+        if client_cert_source_for_mtls and not skip_authentication:
             self._session.configure_mtls_channel(client_cert_source_for_mtls)
         self._interceptor = interceptor or DocumentProcessorServiceRestInterceptor()
         self._prep_wrapped_messages(client_info)

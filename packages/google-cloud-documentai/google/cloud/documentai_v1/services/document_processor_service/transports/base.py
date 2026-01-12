@@ -55,6 +55,7 @@ class DocumentProcessorServiceTransport(abc.ABC):
         client_info: gapic_v1.client_info.ClientInfo = DEFAULT_CLIENT_INFO,
         always_use_jwt_access: Optional[bool] = False,
         api_audience: Optional[str] = None,
+        skip_authentication: bool = False,
         **kwargs,
     ) -> None:
         """Instantiate the transport.
@@ -80,6 +81,8 @@ class DocumentProcessorServiceTransport(abc.ABC):
                 your own client library.
             always_use_jwt_access (Optional[bool]): Whether self signed JWT should
                 be used for service account credentials.
+            skip_authentication (bool): If True, skip all authentication. Use this
+                for self-hosted servers that don't require Google Cloud auth.
         """
 
         scopes_kwargs = {"scopes": scopes, "default_scopes": self.AUTH_SCOPES}
@@ -87,7 +90,7 @@ class DocumentProcessorServiceTransport(abc.ABC):
         # Save the scopes.
         self._scopes = scopes
         if not hasattr(self, "_ignore_credentials"):
-            self._ignore_credentials: bool = False
+            self._ignore_credentials: bool = skip_authentication
 
         # If no credentials are provided, then determine the appropriate
         # defaults.
