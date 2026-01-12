@@ -175,6 +175,43 @@ class TranslationServiceAsyncClient:
     from_service_account_json = from_service_account_file
 
     @classmethod
+    def from_endpoint(
+        cls,
+        endpoint: str,
+        *,
+        client_info: gapic_v1.client_info.ClientInfo = DEFAULT_CLIENT_INFO,
+    ) -> "TranslationServiceAsyncClient":
+        """Creates an async client for a self-hosted Translation API-compatible endpoint.
+
+        Use this to connect to servers that don't require Google Cloud
+        authentication, such as local development servers or self-hosted
+        Translation API implementations. Uses REST transport.
+
+        Args:
+            endpoint: The endpoint URL (e.g., "https://my-translate.example.com").
+            client_info: Client info for the user-agent string.
+
+        Returns:
+            TranslationServiceAsyncClient: An async client configured for the endpoint.
+
+        Example:
+            >>> from google.cloud import translate_v3
+            >>> client = translate_v3.TranslationServiceAsyncClient.from_endpoint(
+            ...     "https://my-translate.example.com"
+            ... )
+        """
+        # Create via the sync client's factory, then wrap
+        sync_client = TranslationServiceClient.from_endpoint(
+            endpoint=endpoint,
+            client_info=client_info,
+        )
+
+        # Create async client wrapper
+        async_client = cls.__new__(cls)
+        async_client._client = sync_client
+        return async_client
+
+    @classmethod
     def get_mtls_endpoint_and_cert_source(
         cls, client_options: Optional[ClientOptions] = None
     ):

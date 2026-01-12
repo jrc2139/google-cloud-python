@@ -201,6 +201,43 @@ class TranslationServiceClient(metaclass=TranslationServiceClientMeta):
 
     from_service_account_json = from_service_account_file
 
+    @classmethod
+    def from_endpoint(
+        cls,
+        endpoint: str,
+        *,
+        client_info: gapic_v1.client_info.ClientInfo = DEFAULT_CLIENT_INFO,
+    ) -> "TranslationServiceClient":
+        """Creates a client for a self-hosted Translation API-compatible endpoint.
+
+        Use this to connect to servers that don't require Google Cloud
+        authentication, such as local development servers or self-hosted
+        Translation API implementations. Uses REST transport.
+
+        Args:
+            endpoint: The endpoint URL (e.g., "https://my-translate.example.com").
+            client_info: Client info for the user-agent string.
+
+        Returns:
+            TranslationServiceClient: A client configured for the endpoint.
+
+        Example:
+            >>> from google.cloud import translate_v3
+            >>> client = translate_v3.TranslationServiceClient.from_endpoint(
+            ...     "https://my-translate.example.com"
+            ... )
+        """
+        from .transports.rest import TranslationServiceRestTransport
+
+        transport_instance = TranslationServiceRestTransport(
+            host=endpoint,
+            credentials=None,
+            skip_authentication=True,
+            client_info=client_info,
+        )
+
+        return cls(transport=transport_instance)
+
     @property
     def transport(self) -> TranslationServiceTransport:
         """Returns the transport used by the client instance.

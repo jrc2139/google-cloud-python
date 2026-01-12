@@ -57,6 +57,7 @@ class _BaseTranslationServiceRestTransport(TranslationServiceTransport):
         always_use_jwt_access: Optional[bool] = False,
         url_scheme: str = "https",
         api_audience: Optional[str] = None,
+        skip_authentication: bool = False,
     ) -> None:
         """Instantiate the transport.
         Args:
@@ -77,6 +78,8 @@ class _BaseTranslationServiceRestTransport(TranslationServiceTransport):
             url_scheme: the protocol scheme for the API endpoint.  Normally
                 "https", but for testing or local servers,
                 "http" can be specified.
+            skip_authentication (bool): If True, skip all authentication. Use this
+                for self-hosted servers that don't require Google Cloud auth.
         """
         # Run the base constructor
         maybe_url_match = re.match("^(?P<scheme>http(?:s)?://)?(?P<host>.*)$", host)
@@ -95,6 +98,7 @@ class _BaseTranslationServiceRestTransport(TranslationServiceTransport):
             client_info=client_info,
             always_use_jwt_access=always_use_jwt_access,
             api_audience=api_audience,
+            skip_authentication=skip_authentication,
         )
 
     class _BaseAdaptiveMtTranslate:
